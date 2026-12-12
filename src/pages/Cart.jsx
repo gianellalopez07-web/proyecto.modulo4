@@ -1,0 +1,11 @@
+import { Link } from 'react-router-dom';
+import { ArrowLeft, Minus, Plus, Trash2, ShoppingBag } from 'lucide-react';
+import { useCart } from '../context/CartContext.jsx';
+import { money } from '../components/ProductCard.jsx';
+export default function Cart() {
+ const { cart, total, removeFromCart, updateQuantity, clearCart } = useCart();
+ const finish = () => { alert('¡Gracias! Esta es una demostración: no se realiza un cobro real.'); clearCart(); };
+ return <main className="section-wrap cart-page"><Link to="/" className="back-link"><ArrowLeft size={17}/> Seguir comprando</Link><div className="section-heading"><div><span className="eyebrow">TU SELECCIÓN</span><h2>Mi carrito<span>.</span></h2></div></div>
+ {cart.length === 0 ? <div className="empty-cart"><span className="empty-icon"><ShoppingBag size={30}/></span><h3>Tu carrito está vacío</h3><p>Cuando agregues productos, los vas a encontrar acá.</p><Link className="primary-button" to="/">Ver productos</Link></div> : <div className="cart-layout"><div className="cart-items">{cart.map(item=><article className="cart-item" key={item.key}><img src={item.image} alt={item.title}/><div className="cart-item-info"><span className="category-tag">{item.category}</span><h3>{item.title}</h3><strong>{money(item.price)}</strong><div className="quantity-control"><button onClick={()=>updateQuantity(item.key,item.quantity-1)} disabled={item.quantity<=1} aria-label="Disminuir"><Minus size={14}/></button><span>{item.quantity}</span><button onClick={()=>updateQuantity(item.key,item.quantity+1)} disabled={item.quantity>=item.stock} aria-label="Aumentar"><Plus size={14}/></button></div></div><button className="remove-button" onClick={()=>removeFromCart(item.key)} aria-label={`Eliminar ${item.title}`}><Trash2 size={18}/></button></article>)}<button className="text-button clear-button" onClick={clearCart}>Vaciar carrito</button></div><aside className="summary-card"><h3>Resumen de compra</h3><div><span>Subtotal</span><strong>{money(total)}</strong></div><div><span>Envío</span><span>A coordinar</span></div><hr/><div className="summary-total"><span>Total</span><strong>{money(total)}</strong></div><button className="primary-button checkout-button" onClick={finish}>Finalizar compra</button><small>Demostración académica: no se procesan pagos reales.</small></aside></div>}
+ </main>;
+}
